@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shopping_mini_app/src/presentation/viewmodels/cart_viewmodel.dart';
-import 'package:shopping_mini_app/src/core/host_provider.dart';
 import 'package:shopping_mini_app/src/data/repositories/shopping_repository_impl.dart';
 
 class CheckoutScreen extends HookConsumerWidget {

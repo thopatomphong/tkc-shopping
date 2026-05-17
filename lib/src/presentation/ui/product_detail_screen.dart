@@ -18,7 +18,8 @@ class ProductDetailScreen extends ConsumerWidget {
         loading: () => const LoadingState(),
         error: (error, _) => ErrorStateView(
           message: '$error',
-          onRetry: () => ref.invalidate(productDetailViewModelProvider(productId)),
+          onRetry: () =>
+              ref.invalidate(productDetailViewModelProvider(productId)),
         ),
         data: (item) => ListView(
           padding: const EdgeInsets.all(16),

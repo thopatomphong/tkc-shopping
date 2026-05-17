@@ -29,7 +29,8 @@ void main() {
       ProviderScope(
         overrides: <Override>[
           shoppingHostProvider.overrideWithValue(_StubHost()),
-          productListViewModelProvider.overrideWith((ref) => pendingProducts.future),
+          productListViewModelProvider
+              .overrideWith((ref) => pendingProducts.future),
         ],
         child: const MaterialApp(home: ProductListScreen()),
       ),

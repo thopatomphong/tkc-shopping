@@ -22,7 +22,8 @@ class OrderHistoryScreen extends ConsumerWidget {
             return const EmptyState(message: 'No orders yet');
           }
           return RefreshIndicator(
-            onRefresh: () async => ref.invalidate(orderHistoryViewModelProvider),
+            onRefresh: () async =>
+                ref.invalidate(orderHistoryViewModelProvider),
             child: ListView.builder(
               itemCount: items.length,
               itemBuilder: (context, index) {

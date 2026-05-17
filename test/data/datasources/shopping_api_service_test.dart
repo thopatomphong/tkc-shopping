@@ -17,7 +17,9 @@ void main() {
   test('fetchProducts returns raw list', () async {
     when(() => mockDio.get<List<dynamic>>('/product')).thenAnswer(
       (_) async => Response(
-        data: [{'id': 1, 'name': 'Test'}],
+        data: [
+          {'id': 1, 'name': 'Test'}
+        ],
         requestOptions: RequestOptions(path: '/product'),
       ),
     );

@@ -14,7 +14,8 @@ class ShoppingApiService {
     return res.data!;
   }
 
-  Future<Map<String, dynamic>> createOrder(List<Map<String, dynamic>> items) async {
+  Future<Map<String, dynamic>> createOrder(
+      List<Map<String, dynamic>> items) async {
     final res = await _dio.post<Map<String, dynamic>>(
       '/order',
       data: {'items': items},
