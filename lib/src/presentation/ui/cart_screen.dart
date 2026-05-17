@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:shopping_mini_app/src/cart/cart_controller.dart';
-import 'package:shopping_mini_app/src/ui/checkout_screen.dart';
-import 'package:shopping_mini_app/src/ui/widgets/states.dart';
+import 'package:shopping_mini_app/src/presentation/viewmodels/cart_viewmodel.dart';
+import 'package:shopping_mini_app/src/presentation/ui/checkout_screen.dart';
+import 'package:shopping_mini_app/src/presentation/ui/widgets/states.dart';
 
 class CartScreen extends ConsumerWidget {
   const CartScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final cart = ref.watch(cartControllerProvider);
-    final notifier = ref.read(cartControllerProvider.notifier);
+    final cart = ref.watch(cartViewModelProvider);
+    final notifier = ref.read(cartViewModelProvider.notifier);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Cart')),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:shopping_mini_app/src/cart/cart_controller.dart';
+import 'package:shopping_mini_app/src/presentation/viewmodels/cart_viewmodel.dart';
 import 'package:shopping_mini_app/src/core/host_provider.dart';
 import 'package:shopping_mini_app/src/data/repositories/shopping_repository_impl.dart';
 
@@ -10,7 +10,7 @@ class CheckoutScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final cart = ref.watch(cartControllerProvider);
+    final cart = ref.watch(cartViewModelProvider);
     final placing = useState(false);
 
     Future<void> placeOrder() async {
@@ -21,7 +21,7 @@ class CheckoutScreen extends HookConsumerWidget {
         };
         final order =
             await ref.read(shoppingRepositoryProvider).createOrder(quantities);
-        ref.read(cartControllerProvider.notifier).clear();
+        ref.read(cartViewModelProvider.notifier).clear();
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text('Order #${order.id} placed')),

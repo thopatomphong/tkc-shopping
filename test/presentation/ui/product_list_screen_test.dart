@@ -4,11 +4,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:shopping_mini_app/src/data/product_providers.dart';
+import 'package:shopping_mini_app/src/presentation/viewmodels/product_list_viewmodel.dart';
 import 'package:shopping_mini_app/src/core/host_provider.dart';
 import 'package:shopping_mini_app/src/domain/entities/product.dart';
 import 'package:shopping_mini_app/src/core/shopping_host.dart';
-import 'package:shopping_mini_app/src/ui/product_list_screen.dart';
+import 'package:shopping_mini_app/src/presentation/ui/product_list_screen.dart';
 
 class _StubHost implements ShoppingHost {
   @override
@@ -29,7 +29,7 @@ void main() {
       ProviderScope(
         overrides: <Override>[
           shoppingHostProvider.overrideWithValue(_StubHost()),
-          productListProvider.overrideWith((ref) => pendingProducts.future),
+          productListViewModelProvider.overrideWith((ref) => pendingProducts.future),
         ],
         child: const MaterialApp(home: ProductListScreen()),
       ),

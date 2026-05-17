@@ -2,7 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shopping_mini_app/src/domain/entities/cart_item.dart';
 import 'package:shopping_mini_app/src/domain/entities/product.dart';
 
-part 'cart_controller.g.dart';
+part 'cart_viewmodel.g.dart';
 
 class CartState {
   const CartState(this.items);
@@ -17,7 +17,7 @@ class CartState {
 }
 
 @riverpod
-class CartController extends _$CartController {
+class CartViewModel extends _$CartViewModel {
   @override
   CartState build() => const CartState(<CartItem>[]);
 

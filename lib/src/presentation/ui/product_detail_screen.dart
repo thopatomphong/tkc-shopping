@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:shopping_mini_app/src/cart/cart_controller.dart';
-import 'package:shopping_mini_app/src/data/product_providers.dart';
-import 'package:shopping_mini_app/src/ui/widgets/states.dart';
+import 'package:shopping_mini_app/src/presentation/viewmodels/cart_viewmodel.dart';
+import 'package:shopping_mini_app/src/presentation/viewmodels/product_list_viewmodel.dart';
+import 'package:shopping_mini_app/src/presentation/ui/widgets/states.dart';
 
 class ProductDetailScreen extends ConsumerWidget {
   const ProductDetailScreen({required this.productId, super.key});
@@ -11,14 +11,14 @@ class ProductDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final product = ref.watch(productDetailProvider(productId));
+    final product = ref.watch(productDetailViewModelProvider(productId));
     return Scaffold(
       appBar: AppBar(title: const Text('Product')),
       body: product.when(
         loading: () => const LoadingState(),
         error: (error, _) => ErrorStateView(
           message: '$error',
-          onRetry: () => ref.invalidate(productDetailProvider(productId)),
+          onRetry: () => ref.invalidate(productDetailViewModelProvider(productId)),
         ),
         data: (item) => ListView(
           padding: const EdgeInsets.all(16),
@@ -47,7 +47,7 @@ class ProductDetailScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           child: FilledButton.icon(
             onPressed: () {
-              ref.read(cartControllerProvider.notifier).add(item);
+              ref.read(cartViewModelProvider.notifier).add(item);
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('Added to cart')),
               );

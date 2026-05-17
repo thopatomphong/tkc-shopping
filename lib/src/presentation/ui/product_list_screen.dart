@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:shopping_mini_app/src/cart/cart_controller.dart';
-import 'package:shopping_mini_app/src/data/product_providers.dart';
-import 'package:shopping_mini_app/src/ui/cart_screen.dart';
-import 'package:shopping_mini_app/src/ui/order_history_screen.dart';
-import 'package:shopping_mini_app/src/ui/product_detail_screen.dart';
-import 'package:shopping_mini_app/src/ui/widgets/states.dart';
+import 'package:shopping_mini_app/src/presentation/viewmodels/cart_viewmodel.dart';
+import 'package:shopping_mini_app/src/presentation/viewmodels/product_list_viewmodel.dart';
+import 'package:shopping_mini_app/src/presentation/ui/cart_screen.dart';
+import 'package:shopping_mini_app/src/presentation/ui/order_history_screen.dart';
+import 'package:shopping_mini_app/src/presentation/ui/product_detail_screen.dart';
+import 'package:shopping_mini_app/src/presentation/ui/widgets/states.dart';
 
 class ProductListScreen extends ConsumerWidget {
   const ProductListScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final products = ref.watch(productListProvider);
-    final cartCount = ref.watch(cartControllerProvider).count;
+    final products = ref.watch(productListViewModelProvider);
+    final cartCount = ref.watch(cartViewModelProvider).count;
 
     return Scaffold(
       appBar: AppBar(
@@ -57,7 +57,7 @@ class ProductListScreen extends ConsumerWidget {
         loading: () => const LoadingState(),
         error: (error, _) => ErrorStateView(
           message: '$error',
-          onRetry: () => ref.invalidate(productListProvider),
+          onRetry: () => ref.invalidate(productListViewModelProvider),
         ),
         data: (items) {
           if (items.isEmpty) {
@@ -79,7 +79,7 @@ class ProductListScreen extends ConsumerWidget {
                 trailing: IconButton(
                   icon: const Icon(Icons.add_shopping_cart),
                   onPressed: () {
-                    ref.read(cartControllerProvider.notifier).add(product);
+                    ref.read(cartViewModelProvider.notifier).add(product);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text('${product.name} added to cart')),
                     );

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shopping_mini_app/src/core/host_provider.dart';
 import 'package:shopping_mini_app/src/core/shopping_host.dart';
-import 'package:shopping_mini_app/src/ui/product_list_screen.dart';
+import 'package:shopping_mini_app/src/presentation/ui/product_list_screen.dart';
 
 /// Public entry point for the Shopping Mini App.
 ///
