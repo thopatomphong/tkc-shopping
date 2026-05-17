@@ -1,46 +1,46 @@
-import 'package:dio/dio.dart';
+import 'package:shopping_mini_app/src/data/shopping_api_service.dart';
 import 'package:shopping_mini_app/src/models/order.dart';
 import 'package:shopping_mini_app/src/models/product.dart';
 
 class ShoppingRepository {
-  const ShoppingRepository(this._dio);
+  const ShoppingRepository(this._apiService);
 
-  final Dio _dio;
+  final ShoppingApiService _apiService;
 
   Future<List<Product>> getProducts() async {
-    final res = await _dio.get<List<dynamic>>('/product');
-    return (res.data ?? <dynamic>[])
+    final data = await _apiService.fetchProducts();
+    return data
         .map((dynamic item) => Product.fromJson(item as Map<String, dynamic>))
         .toList();
   }
 
   Future<Product> getProduct(int id) async {
-    final res = await _dio.get<Map<String, dynamic>>('/product/$id');
-    return Product.fromJson(res.data!);
+    final data = await _apiService.fetchProduct(id);
+    return Product.fromJson(data);
   }
 
-  /// `quantities` maps productId -> quantity.
   Future<Order> createOrder(Map<int, int> quantities) async {
-    final res = await _dio.post<Map<String, dynamic>>(
-      '/order',
-      data: <String, dynamic>{
-        'items': quantities.entries
-            .map(
-              (entry) => <String, dynamic>{
-                'productId': entry.key,
-                'quantity': entry.value,
-              },
-            )
-            .toList(),
-      },
-    );
-    return Order.fromJson(res.data!);
+    final items = quantities.entries
+        .map(
+          (entry) => <String, dynamic>{
+            'productId': entry.key,
+            'quantity': entry.value,
+          },
+        )
+        .toList();
+    final data = await _apiService.createOrder(items);
+    return Order.fromJson(data);
   }
 
   Future<List<Order>> getOrders() async {
-    final res = await _dio.get<List<dynamic>>('/order');
-    return (res.data ?? <dynamic>[])
+    final data = await _apiService.fetchOrders();
+    return data
         .map((dynamic item) => Order.fromJson(item as Map<String, dynamic>))
         .toList();
+  }
+
+  Future<Order> getOrder(int id) async {
+    final data = await _apiService.fetchOrder(id);
+    return Order.fromJson(data);
   }
 }
