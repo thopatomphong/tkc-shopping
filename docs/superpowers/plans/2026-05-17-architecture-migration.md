@@ -89,8 +89,9 @@ import 'package:shopping_mini_app/src/domain/entities/product.dart';
 abstract class IShoppingRepository {
   Future<List<Product>> getProducts();
   Future<Product> getProduct(int id);
-  Future<List<Order>> getOrderHistory();
-  Future<void> placeOrder(List<int> productIds);
+  Future<List<Order>> getOrders();
+  Future<Order> getOrder(int id);
+  Future<Order> createOrder(Map<int, int> quantities);
 }
 ```
 
@@ -236,7 +237,7 @@ Update provider names:
 ```dart
 @riverpod
 Future<List<Order>> orderHistoryViewModel(OrderHistoryViewModelRef ref) {
-  return ref.watch(shoppingRepositoryProvider).getOrderHistory();
+  return ref.watch(shoppingRepositoryProvider).getOrders();
 }
 ```
 Update UI to use `orderHistoryViewModelProvider`.
