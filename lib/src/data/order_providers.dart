@@ -8,3 +8,8 @@ part 'order_providers.g.dart';
 Future<List<Order>> orderHistory(OrderHistoryRef ref) {
   return ref.watch(shoppingRepositoryProvider).getOrders();
 }
+
+@riverpod
+Future<Order> orderDetail(OrderDetailRef ref, int id) {
+  return ref.watch(shoppingRepositoryProvider).getOrder(id);
+}
