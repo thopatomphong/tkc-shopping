@@ -1,18 +1,18 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:shopping_mini_app/src/data/shopping_api_service.dart';
-import 'package:shopping_mini_app/src/data/shopping_repository.dart';
+import 'package:shopping_mini_app/src/data/datasources/shopping_api_service.dart';
+import 'package:shopping_mini_app/src/data/repositories/shopping_repository_impl.dart';
 import 'package:shopping_mini_app/src/domain/entities/product.dart';
 
 class MockShoppingApiService extends Mock implements ShoppingApiService {}
 
 void main() {
   late MockShoppingApiService mockService;
-  late ShoppingRepository repository;
+  late ShoppingRepositoryImpl repository;
 
   setUp(() {
     mockService = MockShoppingApiService();
-    repository = ShoppingRepository(mockService);
+    repository = ShoppingRepositoryImpl(apiService: mockService);
   });
 
   test('getProducts maps JSON to Product models', () async {

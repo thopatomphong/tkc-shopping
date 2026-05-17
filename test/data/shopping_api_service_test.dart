@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:shopping_mini_app/src/data/shopping_api_service.dart';
+import 'package:shopping_mini_app/src/data/datasources/shopping_api_service.dart';
 
 class MockDio extends Mock implements Dio {}
 

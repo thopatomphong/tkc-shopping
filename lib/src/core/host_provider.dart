@@ -1,6 +1,5 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:shopping_mini_app/src/data/shopping_api_service.dart';
-import 'package:shopping_mini_app/src/data/shopping_repository.dart';
+import 'package:shopping_mini_app/src/data/datasources/shopping_api_service.dart';
 import 'package:shopping_mini_app/src/core/shopping_host.dart';
 
 /// Holds the host injected by `ShoppingMiniApp.create`. The base value throws;
@@ -12,9 +11,4 @@ final shoppingHostProvider = Provider<ShoppingHost>((ref) {
 /// Service for raw network calls.
 final shoppingApiServiceProvider = Provider<ShoppingApiService>((ref) {
   return ShoppingApiService(ref.watch(shoppingHostProvider).httpClient);
-});
-
-/// Repository wired to the API service.
-final shoppingRepositoryProvider = Provider<ShoppingRepository>((ref) {
-  return ShoppingRepository(ref.watch(shoppingApiServiceProvider));
 });

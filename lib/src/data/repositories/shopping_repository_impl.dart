@@ -1,10 +1,15 @@
-import 'package:shopping_mini_app/src/data/shopping_api_service.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:shopping_mini_app/src/core/host_provider.dart';
+import 'package:shopping_mini_app/src/data/datasources/shopping_api_service.dart';
 import 'package:shopping_mini_app/src/domain/entities/order.dart';
 import 'package:shopping_mini_app/src/domain/entities/product.dart';
 import 'package:shopping_mini_app/src/domain/repositories/shopping_repository.dart';
 
-class ShoppingRepository implements IShoppingRepository {
-  const ShoppingRepository(this._apiService);
+part 'shopping_repository_impl.g.dart';
+
+class ShoppingRepositoryImpl implements IShoppingRepository {
+  const ShoppingRepositoryImpl({required ShoppingApiService apiService})
+      : _apiService = apiService;
 
   final ShoppingApiService _apiService;
 
@@ -49,4 +54,10 @@ class ShoppingRepository implements IShoppingRepository {
     final data = await _apiService.fetchOrder(id);
     return Order.fromJson(data);
   }
+}
+
+@riverpod
+IShoppingRepository shoppingRepository(ShoppingRepositoryRef ref) {
+  final apiService = ref.watch(shoppingApiServiceProvider);
+  return ShoppingRepositoryImpl(apiService: apiService);
 }
