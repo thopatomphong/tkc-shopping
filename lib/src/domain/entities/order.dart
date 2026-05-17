@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:shopping_mini_app/src/models/product.dart';
+import 'package:shopping_mini_app/src/domain/entities/product.dart';
 
 part 'order.freezed.dart';
 part 'order.g.dart';

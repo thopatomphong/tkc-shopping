@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:shopping_mini_app/src/host_provider.dart';
-import 'package:shopping_mini_app/src/models/product.dart';
+import 'package:shopping_mini_app/src/core/host_provider.dart';
+import 'package:shopping_mini_app/src/domain/entities/product.dart';
 
 part 'product_providers.g.dart';
 

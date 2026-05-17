@@ -1,6 +1,6 @@
 import 'package:shopping_mini_app/src/data/shopping_api_service.dart';
-import 'package:shopping_mini_app/src/models/order.dart';
-import 'package:shopping_mini_app/src/models/product.dart';
+import 'package:shopping_mini_app/src/domain/entities/order.dart';
+import 'package:shopping_mini_app/src/domain/entities/product.dart';
 
 class ShoppingRepository {
   const ShoppingRepository(this._apiService);

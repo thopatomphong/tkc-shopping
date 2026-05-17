@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shopping_mini_app/src/cart/cart_controller.dart';
-import 'package:shopping_mini_app/src/models/product.dart';
+import 'package:shopping_mini_app/src/domain/entities/product.dart';
 
 Product _product(int id, int price) => Product(
       id: id,

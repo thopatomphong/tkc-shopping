@@ -2,4 +2,4 @@
 library;
 
 export 'src/shopping_app.dart' show ShoppingMiniApp;
-export 'src/shopping_host.dart' show ShoppingHost;
+export 'src/core/shopping_host.dart' show ShoppingHost;

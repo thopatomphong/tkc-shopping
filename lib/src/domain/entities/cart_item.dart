@@ -1,4 +1,4 @@
-import 'package:shopping_mini_app/src/models/product.dart';
+import 'package:shopping_mini_app/src/domain/entities/product.dart';
 
 /// A cart line. Cart state lives entirely on the client until checkout.
 class CartItem {
