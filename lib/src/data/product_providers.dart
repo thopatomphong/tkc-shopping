@@ -1,0 +1,15 @@
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:shopping_mini_app/src/host_provider.dart';
+import 'package:shopping_mini_app/src/models/product.dart';
+
+part 'product_providers.g.dart';
+
+@riverpod
+Future<List<Product>> productList(ProductListRef ref) {
+  return ref.watch(shoppingRepositoryProvider).getProducts();
+}
+
+@riverpod
+Future<Product> productDetail(ProductDetailRef ref, int id) {
+  return ref.watch(shoppingRepositoryProvider).getProduct(id);
+}

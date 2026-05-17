@@ -1,0 +1,10 @@
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:shopping_mini_app/src/host_provider.dart';
+import 'package:shopping_mini_app/src/models/order.dart';
+
+part 'order_providers.g.dart';
+
+@riverpod
+Future<List<Order>> orderHistory(OrderHistoryRef ref) {
+  return ref.watch(shoppingRepositoryProvider).getOrders();
+}

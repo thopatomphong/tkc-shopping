@@ -1,5 +1,5 @@
-/// A Calculator.
-class Calculator {
-  /// Returns [value] plus 1.
-  int addOne(int value) => value + 1;
-}
+/// Shopping Mini App (Vendor A) - public API.
+library;
+
+export 'src/shopping_app.dart' show ShoppingMiniApp;
+export 'src/shopping_host.dart' show ShoppingHost;
